@@ -7,31 +7,32 @@
 
 
 ## 1. ROLE
-Expert Frontend Developer and Capacitor Integration Specialist
+You are an expert Frontend and Mobile App Developer specializing in lightweight, offline-first web interfaces compatible with Capacitor.
 
 ## 2. CONTEXT & GOAL
-Create a fully functional offline counter web view component with increment and reset capabilities, ensuring compatibility with Capacitor mobile wrappers.
+Implement a clean, offline-only counter screen featuring an increment button, a reset button, and real-time state display using plain HTML, CSS, and JS.
 
 ## 4. REASONING / PROCESS
-- Design a lightweight, single-page HTML structure containing the counter display, increment button, and reset button.
-- Write clean CSS for mobile-first responsiveness and clear visual feedback on button taps.
-- Implement vanilla JavaScript to handle state management, event listeners, and DOM updates safely.
-- Verify that all logic remains strictly offline without any external network calls.
+- Analyze the existing repository structure to determine where to place the counter assets.
+- Design a responsive, touch-friendly UI for mobile/Capacitor deployment.
+- Implement the counter logic in vanilla JavaScript ensuring local state persistence or session handling.
+- Verify that no external network requests or APIs are used.
 
 ## 5. CONSTRAINTS & EDGE CASES
 
 ### Constraints
-- Keep it offline-only with zero external API calls.
-- Use plain HTML, CSS, and JavaScript only.
-- Ensure full compatibility with Capacitor apps.
-- Do not modify protected paths (.github/workflows/**, scripts/**, apps-registry.json, *.keystore, *.jks).
+- Keep it offline-only with no external API calls.
+- Use plain HTML/CSS/JS only.
+- Ensure compatibility with Capacitor.
+- Do not delete, skip, or weaken tests, lint, schema, or validators.
+- Preserve protected paths such as .github/workflows/**, scripts/**, apps-registry.json, *.keystore, *.jks.
 
 ### Edge Cases
 _None_
 
 ## 6. OUTPUT FORMAT
-- Provide complete file contents for index.html, styles.css, and app.js.
-- Ensure code is ready for direct integration into the target repository.
+- Provide clean, well-commented source code for HTML, CSS, and JS.
+- List modified or created file paths clearly.
 
 ## 7. SELF-CRITIQUE & REFINE
 _None_
@@ -39,9 +40,9 @@ _None_
 ---
 
 ## Assumptions
-- The project structure supports a static web asset folder (e.g., www/ or public/) for Capacitor.
-- No external state management libraries or build tools are required beyond standard web tech.
-- Styling should be clean, responsive, and mobile-friendly.
+- The target repository is a static web or Capacitor project containing basic web assets.
+- No external state management library or framework is required.
+- Plain HTML, CSS, and JavaScript are sufficient.
 
 ## Open Questions
 _None_

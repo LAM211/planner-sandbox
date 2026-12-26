@@ -9,28 +9,28 @@
 
 
 ## 1. Summary
-Implement a simple offline counter screen with increment and reset buttons using plain HTML, CSS, and JS, designed to be Capacitor-compatible.
+Add an offline-only counter screen with increment and reset buttons, designed to be Capacitor-compatible using plain HTML/CSS/JS.
 
 ## 2. Assumptions
-- The project structure supports a static web asset folder (e.g., www/ or public/) for Capacitor.
-- No external state management libraries or build tools are required beyond standard web tech.
-- Styling should be clean, responsive, and mobile-friendly.
+- The target repository is a static web or Capacitor project containing basic web assets.
+- No external state management library or framework is required.
+- Plain HTML, CSS, and JavaScript are sufficient.
 
 ## 3. Phases & Tasks
-### P1 — Counter Feature Implementation
-Build the HTML, CSS, and JavaScript for the counter screen.
-- **T01** Create Counter Markup and Styling (must)
-- **T02** Implement Counter Logic (must)
+### P1 — Counter UI and Logic Implementation
+Create the HTML structure, CSS styling, and JavaScript logic for the counter screen.
+- **T01** Create Counter Markup and Styles (must)
+- **T02** Implement Counter State and Event Handlers (must)
 
 ## 4. Weak Points & Fixes
-- [p3/low] logic: Counter value overflow on excessive tapping. → Fix: Cap the maximum integer value or use safe integer handling if necessary.
-- [p2/low] security: Potential XSS if dynamic text is improperly inserted. → Fix: Use textContent instead of innerHTML for updating counter values.
+- [p2/low] security: Unsanitized user input could theoretically cause issues if input fields are added later. → Fix: Use textContent instead of innerHTML when updating the counter display.
+- [p3/low] maintainability: Monolithic scripts can become hard to maintain as features grow. → Fix: Keep modular separation between DOM manipulation and counter state logic.
 
 ## 5. Verification Checklist
-- Verify counter increments correctly on button click.
-- Verify reset button successfully returns counter to zero.
-- Confirm zero external network requests are made.
-- Ensure layout renders correctly on mobile viewport sizes.
+- Counter increments correctly on button tap.
+- Counter resets to zero when reset button is tapped.
+- No external network requests or APIs are used.
+- Protected paths remain untouched.
 
 ## 6. Open Questions
 _None_

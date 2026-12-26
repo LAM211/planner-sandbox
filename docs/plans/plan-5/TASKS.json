@@ -4,8 +4,8 @@
   "target_repo": "LAM211/planner-sandbox",
   "rev": 1,
   "status": "draft",
-  "created_at": "2026-12-26T05:37:26+00:00",
-  "updated_at": "2026-12-26T05:37:26+00:00",
+  "created_at": "2026-12-26T08:07:27+00:00",
+  "updated_at": "2026-12-26T08:07:27+00:00",
   "guardrails": {
     "forbidden_paths": [
       ".github/workflows/**",
@@ -28,51 +28,55 @@
     {
       "id": "T01",
       "phase": "P1",
-      "title": "Create Counter Markup and Styling",
+      "title": "Create Counter Markup and Styles",
       "priority": "must",
       "status": "pending",
       "depends_on": [],
-      "goal": "Create index.html and styles.css with responsive elements for the counter display and buttons.",
+      "goal": "Build the visual interface with a display, increment button, and reset button.",
       "allowed_paths": [
         "index.html",
-        "styles.css",
-        "www/index.html",
-        "www/styles.css"
+        "css/styles.css",
+        "js/counter.js"
       ],
       "context_files": [],
       "acceptance_criteria": [
-        "index.html contains a counter display element, an increment button, and a reset button.",
-        "styles.css provides clear touch targets and clean layout."
+        "UI renders cleanly on mobile and desktop viewports.",
+        "Buttons are touch-friendly."
       ],
-      "verification": "Open index.html in a local browser or static server to verify visual layout.",
+      "verification": [
+        "Open index.html in a browser and verify visual elements render correctly."
+      ],
       "max_attempts": 3,
       "attempts": 0,
-      "notes": "Keep styles minimalist and mobile-optimized."
+      "notes": "Keep styles self-contained or use standard CSS."
     },
     {
       "id": "T02",
       "phase": "P1",
-      "title": "Implement Counter Logic",
+      "title": "Implement Counter State and Event Handlers",
       "priority": "must",
       "status": "pending",
       "depends_on": [
         "T01"
       ],
-      "goal": "Write JavaScript to handle increment and reset actions and update the DOM.",
+      "goal": "Wire up increment and reset functionality using vanilla JavaScript.",
       "allowed_paths": [
-        "app.js",
-        "www/app.js"
+        "index.html",
+        "css/styles.css",
+        "js/counter.js"
       ],
       "context_files": [],
       "acceptance_criteria": [
-        "Tapping the increment button increases the counter value by 1.",
-        "Tapping the reset button sets the counter value back to 0.",
-        "State updates correctly reflect in the UI without page reloads."
+        "Tapping increment increases the counter value by 1.",
+        "Tapping reset sets the counter value back to 0.",
+        "No external dependencies or network calls are made."
       ],
-      "verification": "Test button interactions locally to confirm correct state transitions.",
+      "verification": [
+        "Perform manual interaction testing for increment and reset actions."
+      ],
       "max_attempts": 3,
       "attempts": 0,
-      "notes": "Ensure event listeners are properly attached after DOM content loads."
+      "notes": "Ensure state resets properly and doesn't crash on edge values."
     }
   ]
 }
