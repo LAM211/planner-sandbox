@@ -9,27 +9,28 @@
 
 
 ## 1. Summary
-Add a simple offline counter screen with an increment and reset button, structured as a plain HTML/CSS/JS mobile-ready app compatible with Capacitor.
+Implement a simple offline counter screen with increment and reset buttons using plain HTML, CSS, and JS, designed to be Capacitor-compatible.
 
 ## 2. Assumptions
-- The repository is a plain web/Capacitor project structure.
-- No external backend or API calls are required.
-- Modern browser support with ES6+ and CSS is assumed.
+- The project structure supports a static web asset folder (e.g., www/ or public/) for Capacitor.
+- No external state management libraries or build tools are required beyond standard web tech.
+- Styling should be clean, responsive, and mobile-friendly.
 
 ## 3. Phases & Tasks
-### P1 — Counter UI and Logic Implementation
-Implement the HTML markup, CSS styling, and JavaScript logic for the counter screen.
-- **T01** Create Counter Interface and Logic (must)
+### P1 — Counter Feature Implementation
+Build the HTML, CSS, and JavaScript for the counter screen.
+- **T01** Create Counter Markup and Styling (must)
+- **T02** Implement Counter Logic (must)
 
 ## 4. Weak Points & Fixes
-- [p3/low] data_integrity: Counter state resets on page refresh if not persisted. → Fix: Use localStorage if persistence is desired, or accept volatile in-memory state for simplicity.
-- [p2/low] build: Capacitor asset paths misconfigured. → Fix: Ensure relative asset paths are used in index.html.
+- [p3/low] logic: Counter value overflow on excessive tapping. → Fix: Cap the maximum integer value or use safe integer handling if necessary.
+- [p2/low] security: Potential XSS if dynamic text is improperly inserted. → Fix: Use textContent instead of innerHTML for updating counter values.
 
 ## 5. Verification Checklist
 - Verify counter increments correctly on button click.
 - Verify reset button successfully returns counter to zero.
-- Verify no external network requests are made.
-- Verify compatibility with local static file serving.
+- Confirm zero external network requests are made.
+- Ensure layout renders correctly on mobile viewport sizes.
 
 ## 6. Open Questions
 _None_
