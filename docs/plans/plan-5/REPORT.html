@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="UTF-8">
+<title>Super Genius Planner Report — plan-5</title>
+<style>
+@page { size: A4; margin: 12mm; }
+body { font-family: "Noto Sans Myanmar","Padauk",Arial,sans-serif; color:#0f172a; padding:20px; line-height:1.6; font-size:12.5px; }
+h1 { font-size:19px; color:#1e1b4b; }
+h2 { font-size:14.5px; color:#1e1b4b; border-left:4px solid #4f46e5; padding-left:10px; margin-top:20px; }
+table { width:100%; border-collapse:collapse; font-size:11.5px; margin:8px 0; }
+th,td { border:1px solid #cbd5e1; padding:6px 8px; text-align:left; vertical-align:top; }
+th { background:#eef2ff; color:#1e1b4b; }
+.meta { background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px 14px; margin-bottom:14px; }
+.diagram { border:1px solid #cbd5e1; border-radius:10px; padding:8px; background:#f8fafc; text-align:center; }
+@media print { body { padding:0; } .meta, th { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style></head><body>
+<h1>Super Genius Planner — Plan Report</h1>
+<div class="meta">
+<strong>Plan ID:</strong> plan-5 &nbsp;|&nbsp;
+<strong>Target Repo:</strong> LAM211/planner-sandbox &nbsp;|&nbsp;
+<strong>Risk:</strong> low &nbsp;|&nbsp;
+<strong>Tasks:</strong> 2
+</div>
+<h2>1. Summary</h2><p>Add an offline-only counter screen with increment and reset buttons, designed to be Capacitor-compatible using plain HTML/CSS/JS.</p>
+<h2>2. Assumptions</h2><ul><li>The target repository is a static web or Capacitor project containing basic web assets.</li><li>No external state management library or framework is required.</li><li>Plain HTML, CSS, and JavaScript are sufficient.</li></ul>
+<h2>3. Architecture Diagram</h2>
+<div class="diagram"><svg viewBox="0 0 820 420" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+<rect width="820" height="420" fill="#f8fafc" rx="10"/>
+<text x="410" y="30" fill="#1e1b4b" font-size="15" font-weight="bold" text-anchor="middle">Counter Feature Architecture</text>
+<line x1="136" y1="60" x2="409" y2="60" stroke="#64748b" stroke-width="1.6"/>
+<line x1="409" y1="60" x2="682" y2="60" stroke="#64748b" stroke-width="1.6"/>
+<line x1="682" y1="60" x2="409" y2="60" stroke="#64748b" stroke-width="1.6"/>
+<rect x="64" y="40" width="144" height="40" rx="6" fill="#eef2ff" stroke="#4f46e5"/>
+<text x="136" y="65" fill="#1e1b4b" font-size="11" text-anchor="middle">User Interaction</text>
+<rect x="337" y="40" width="144" height="40" rx="6" fill="#eef2ff" stroke="#4f46e5"/>
+<text x="409" y="65" fill="#1e1b4b" font-size="11" text-anchor="middle">HTML/CSS Interface</text>
+<rect x="610" y="40" width="144" height="40" rx="6" fill="#eef2ff" stroke="#4f46e5"/>
+<text x="682" y="65" fill="#1e1b4b" font-size="11" text-anchor="middle">JavaScript Controller</text>
+</svg></div>
+<h2>4. Phases &amp; Tasks</h2>
+<table><thead><tr><th>Phase</th><th>Task</th><th>Title</th><th>Priority</th><th>Verification</th></tr></thead><tbody><tr><td>P1</td><td>T01</td><td>Create Counter Markup and Styles</td><td>must</td><td>Open index.html in a browser and verify visual elements render correctly.</td></tr><tr><td>P1</td><td>T02</td><td>Implement Counter State and Event Handlers</td><td>must</td><td>Perform manual interaction testing for increment and reset actions.</td></tr></tbody></table>
+<h2>5. Weak Points &amp; Fixes</h2>
+<table><thead><tr><th>Area</th><th>Risk</th><th>Impact</th><th>Fix</th><th>Priority</th></tr></thead><tbody><tr><td>security</td><td>low</td><td>Unsanitized user input could theoretically cause issues if input fields are added later.</td><td>Use textContent instead of innerHTML when updating the counter display.</td><td>p2</td></tr><tr><td>maintainability</td><td>low</td><td>Monolithic scripts can become hard to maintain as features grow.</td><td>Keep modular separation between DOM manipulation and counter state logic.</td><td>p3</td></tr></tbody></table>
+<h2>6. Verification Checklist</h2><ul><li>Counter increments correctly on button tap.</li><li>Counter resets to zero when reset button is tapped.</li><li>No external network requests or APIs are used.</li><li>Protected paths remain untouched.</li></ul>
+<h2>7. Open Questions</h2><ul><li>None</li></ul>
+</body></html>
