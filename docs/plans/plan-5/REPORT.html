@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="UTF-8">
+<title>Super Genius Planner Report — plan-5</title>
+<style>
+@page { size: A4; margin: 12mm; }
+body { font-family: "Noto Sans Myanmar","Padauk",Arial,sans-serif; color:#0f172a; padding:20px; line-height:1.6; font-size:12.5px; }
+h1 { font-size:19px; color:#1e1b4b; }
+h2 { font-size:14.5px; color:#1e1b4b; border-left:4px solid #4f46e5; padding-left:10px; margin-top:20px; }
+table { width:100%; border-collapse:collapse; font-size:11.5px; margin:8px 0; }
+th,td { border:1px solid #cbd5e1; padding:6px 8px; text-align:left; vertical-align:top; }
+th { background:#eef2ff; color:#1e1b4b; }
+.meta { background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px 14px; margin-bottom:14px; }
+.diagram { border:1px solid #cbd5e1; border-radius:10px; padding:8px; background:#f8fafc; text-align:center; }
+@media print { body { padding:0; } .meta, th { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style></head><body>
+<h1>Super Genius Planner — Plan Report</h1>
+<div class="meta">
+<strong>Plan ID:</strong> plan-5 &nbsp;|&nbsp;
+<strong>Target Repo:</strong> LAM211/planner-sandbox &nbsp;|&nbsp;
+<strong>Risk:</strong> low &nbsp;|&nbsp;
+<strong>Tasks:</strong> 1
+</div>
+<h2>1. Summary</h2><p>Add a simple offline counter screen with an increment and reset button, structured as a plain HTML/CSS/JS mobile-ready app compatible with Capacitor.</p>
+<h2>2. Assumptions</h2><ul><li>The repository is a plain web/Capacitor project structure.</li><li>No external backend or API calls are required.</li><li>Modern browser support with ES6+ and CSS is assumed.</li></ul>
+<h2>3. Architecture Diagram</h2>
+<div class="diagram"><svg viewBox="0 0 820 420" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+<rect width="820" height="420" fill="#f8fafc" rx="10"/>
+<text x="410" y="30" fill="#1e1b4b" font-size="15" font-weight="bold" text-anchor="middle">Counter App Flow</text>
+<line x1="102" y1="60" x2="307" y2="60" stroke="#64748b" stroke-width="1.6"/>
+<line x1="307" y1="60" x2="512" y2="60" stroke="#64748b" stroke-width="1.6"/>
+<line x1="512" y1="60" x2="717" y2="60" stroke="#64748b" stroke-width="1.6"/>
+<rect x="30" y="40" width="144" height="40" rx="6" fill="#eef2ff" stroke="#4f46e5"/>
+<text x="102" y="65" fill="#1e1b4b" font-size="11" text-anchor="middle">User Tap</text>
+<rect x="235" y="40" width="144" height="40" rx="6" fill="#eef2ff" stroke="#4f46e5"/>
+<text x="307" y="65" fill="#1e1b4b" font-size="11" text-anchor="middle">JS Event Listener</text>
+<rect x="440" y="40" width="144" height="40" rx="6" fill="#eef2ff" stroke="#4f46e5"/>
+<text x="512" y="65" fill="#1e1b4b" font-size="11" text-anchor="middle">Update State</text>
+<rect x="645" y="40" width="144" height="40" rx="6" fill="#eef2ff" stroke="#4f46e5"/>
+<text x="717" y="65" fill="#1e1b4b" font-size="11" text-anchor="middle">Render DOM</text>
+</svg></div>
+<h2>4. Phases &amp; Tasks</h2>
+<table><thead><tr><th>Phase</th><th>Task</th><th>Title</th><th>Priority</th><th>Verification</th></tr></thead><tbody><tr><td>P1</td><td>T01</td><td>Create Counter Interface and Logic</td><td>must</td><td>O, p, e, n,  , i, n, d, e, x, ., h, t, m, l,  , i, n,  , a,  , b, r, o, w, s, e, r,  , a, n, d,  , t, e, s, t,  , b, u, t, t, o, n,  , i, n, t, e, r, a, c, t, i, o, n, s, .</td></tr></tbody></table>
+<h2>5. Weak Points &amp; Fixes</h2>
+<table><thead><tr><th>Area</th><th>Risk</th><th>Impact</th><th>Fix</th><th>Priority</th></tr></thead><tbody><tr><td>data_integrity</td><td>low</td><td>Counter state resets on page refresh if not persisted.</td><td>Use localStorage if persistence is desired, or accept volatile in-memory state for simplicity.</td><td>p3</td></tr><tr><td>build</td><td>low</td><td>Capacitor asset paths misconfigured.</td><td>Ensure relative asset paths are used in index.html.</td><td>p2</td></tr></tbody></table>
+<h2>6. Verification Checklist</h2><ul><li>Verify counter increments correctly on button click.</li><li>Verify reset button successfully returns counter to zero.</li><li>Verify no external network requests are made.</li><li>Verify compatibility with local static file serving.</li></ul>
+<h2>7. Open Questions</h2><ul><li>None</li></ul>
+</body></html>
